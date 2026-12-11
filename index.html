@@ -54,6 +54,7 @@
     });
     gtag('set', 'ads_data_redaction', true);
   </script>
+  <!-- Contributor: [add team member name] — document metadata, SEO and shared styling. -->
   <style>
     /* Gliticus Jewelery — custom styling layered on Bootstrap 5.3.3.
    Bootstrap provides the responsive grid and component foundations.
@@ -259,6 +260,18 @@
       color: var(--ls-gold);
       padding: 0 .25rem;
     }
+    .hero-actions { margin-top: 1.6rem; }
+    .hero-secondary-link { font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--ls-gold); padding-bottom: .2rem; }
+    .hero-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--ls-border); }
+    .hero-benefits > div { display: flex; gap: .55rem; align-items: flex-start; }
+    .hero-benefit-icon { color: var(--ls-gold); font-size: 1.35rem; line-height: 1.2; }
+    .hero-benefits strong, .hero-benefits small { display: block; }
+    .hero-benefits strong { color: var(--ls-forest); font-size: .82rem; }
+    .hero-benefits small { color: var(--ls-muted); font-size: .72rem; line-height: 1.4; margin-top: .15rem; }
+    .hero-image-wrap { position: relative; }
+    .hero-image-caption { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 1.25rem; padding: 1rem 1.2rem; border-radius: .8rem; background: rgba(255,255,252,.92); backdrop-filter: blur(8px); }
+    .hero-image-caption span { display: block; color: var(--ls-gold); font-size: .68rem; letter-spacing: .13em; font-weight: 700; }
+    .hero-image-caption strong { display: block; color: var(--ls-forest); font-family: var(--heading-font); font-size: 1.15rem; }
 
     .hero-image-wrap {
       height: 100%;
@@ -511,25 +524,59 @@
       color: var(--ls-forest);
     }
 
-    .cookie-notice {
+    /* Contributor: [add team member name] — first-visit cookie and consent interface. */
+    .cookie-backdrop[hidden] { display: none !important; }
+    .cookie-backdrop {
       position: fixed;
-      right: 1rem;
-      bottom: 1rem;
-      z-index: 1100;
-      width: min(23rem, calc(100vw - 2rem));
-      padding: 1rem;
+      inset: 0;
+      z-index: 2000;
+      display: grid;
+      place-items: center;
+      padding: 1.25rem;
+      background: rgba(13, 30, 21, .72);
+      backdrop-filter: blur(5px);
+    }
+
+    .cookie-notice {
+      width: min(760px, 100%);
+      max-height: min(90vh, 850px);
+      overflow-y: auto;
+      padding: clamp(1.4rem, 4vw, 2.5rem);
       background: var(--ls-white);
       border: 1px solid var(--ls-border);
-      border-radius: .9rem;
-      box-shadow: 0 .7rem 2rem rgba(0, 0, 0, .12);
+      border-radius: 1.25rem;
+      box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, .28);
     }
 
-    .cookie-notice p {
-      font-size: .82rem;
+    .cookie-brand {
+      color: var(--ls-forest);
+      font-family: var(--heading-font);
+      font-size: 1.35rem;
+      font-weight: 700;
     }
 
-    .cookie-notice p span {
-      color: var(--ls-muted);
+    .cookie-intro { max-width: 42rem; }
+    .cookie-intro p { margin-bottom: 0; }
+    .cookie-choice {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1rem 0;
+      border-top: 1px solid var(--ls-border);
+    }
+    .cookie-choice p { margin: .25rem 0 0; font-size: .9rem; }
+    .cookie-status { flex: 0 0 auto; color: var(--ls-forest); font-size: .8rem; font-weight: 700; }
+    .cookie-toggle { width: 1.15rem; height: 1.15rem; accent-color: var(--ls-forest); }
+    .cookie-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; }
+    .cookie-actions .btn { min-height: 3rem; }
+    .cookie-policy-note { font-size: .78rem; }
+
+    @media (max-width: 575.98px) {
+      .cookie-backdrop { padding: .65rem; }
+      .cookie-notice { padding: 1.2rem; border-radius: .9rem; }
+      .cookie-actions { grid-template-columns: 1fr; }
+      .cookie-choice { gap: .5rem; }
     }
 
     @media (max-width: 991.98px) {
@@ -968,29 +1015,37 @@
     </nav>
   </header>
   <main id="main-content">
+    <!-- Contributor: [add team member name] — homepage hero and campaign messaging. -->
     <section class="hero-section" id="home" aria-labelledby="hero-title">
       <div class="container">
         <div class="row align-items-center g-4 g-lg-5">
           <div class="col-lg-6">
-            <p class="eyebrow">Jewellery with meaning</p>
-            <h1 id="hero-title">Jewellery that tells your story.</h1>
-            <p class="hero-copy">Create a piece that represents the people, memories and moments closest to your heart.
-            </p><a class="btn btn-brand btn-lg" href="#builder" data-cta="hero">Create your own jewellery <span
-                aria-hidden="true">→</span></a>
-            <p class="hero-note">Personalised <span>·</span> Meaningful <span>·</span> Made for you</p>
+            <p class="eyebrow">A little piece of what matters most</p>
+            <h1 id="hero-title">Jewellery that keeps your story close.</h1>
+            <p class="hero-copy">Gliticus Jewelery is a personalised jewellery concept built around the idea that the pieces we wear can tell our stories. We bring together bracelets, necklaces and meaningful charms so you can create something that reflects the people, places and memories that matter most to you.</p>
+            <p class="hero-copy">Choose whether to start with a bracelet or necklace, select a silver or gold-tone finish, pick your size and add charms that represent your own story. Whether you are designing a thoughtful gift or creating an everyday piece for yourself, the Gliticus experience gives you the freedom to make the design personal from the very beginning.</p>
+            <div class="d-flex flex-wrap gap-3 align-items-center hero-actions">
+              <a class="btn btn-brand btn-lg" href="#builder" data-cta="hero">Create your own jewellery <span aria-hidden="true">→</span></a>
+              <a class="hero-secondary-link" href="#collections">Explore the collection</a>
+            </div>
+            <div class="hero-benefits" aria-label="Gliticus highlights">
+              <div><span class="hero-benefit-icon" aria-hidden="true">✧</span><span><strong>Made personal</strong><small>Choose the details that matter</small></span></div>
+              <div><span class="hero-benefit-icon" aria-hidden="true">♡</span><span><strong>Your story, your way</strong><small>Build a piece that feels like you</small></span></div>
+              <div><span class="hero-benefit-icon" aria-hidden="true">◇</span><span><strong>Designed by you</strong><small>Preview your design as you create</small></span></div>
+            </div>
+            <p class="hero-note">A meaningful gift for yourself or someone special.</p>
           </div>
           <div class="col-lg-6">
-            <figure class="hero-image-wrap mb-0"><img
-                src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85"
-                class="img-fluid hero-image" alt="Delicate jewellery arranged on a warm neutral background" width="1200"
-                height="1500" fetchpriority="high" decoding="async">
-              <figcaption class="visually-hidden">Temporary sample campaign image; replace with a verified product
-                photograph.</figcaption>
+            <figure class="hero-image-wrap mb-0">
+              <img src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1200&q=85"
+                class="img-fluid hero-image" alt="Elegant gold and silver jewellery arranged on a warm neutral background" width="1200" height="1500" fetchpriority="high" decoding="async">
+              <figcaption class="hero-image-caption"><span>THE GLITICUS EXPERIENCE</span><strong>More than jewellery. A story you can wear.</strong></figcaption>
             </figure>
           </div>
         </div>
       </div>
     </section>
+    <!-- Contributor: [add team member name] — collections and category content. -->
     <section class="collections-section section-padding" id="collections" aria-labelledby="collections-title">
       <div class="container">
         <div class="section-heading text-center">
@@ -1038,6 +1093,7 @@
         </div>
       </div>
     </section>
+    <!-- Contributor: [add team member name] — interactive jewellery builder and pricing logic. -->
     <section class="builder-section section-padding" id="builder" aria-labelledby="builder-title">
       <div class="container">
         <div class="section-heading text-center">
@@ -1123,6 +1179,7 @@
         </div>
       </div>
     </section>
+    <!-- Contributor: [add team member name] — brand story and benefits content. -->
     <section class="benefits-section section-padding" id="our-story" aria-labelledby="benefits-title">
       <div class="container">
         <div class="section-heading text-center">
@@ -1151,6 +1208,7 @@
         </div>
       </div>
     </section>
+    <!-- Contributor: [add team member name] — FAQ content. -->
     <section class="faq-section section-padding" id="faq" aria-labelledby="faq-title">
       <div class="container faq-container">
         <div class="section-heading text-center">
@@ -1191,6 +1249,7 @@
         </div>
       </div>
     </section>
+    <!-- Contributor: [add team member name] — closing campaign call to action. -->
     <section class="final-cta-section" aria-labelledby="final-cta-title">
       <div class="container text-center">
         <p class="eyebrow eyebrow-light">Your story, your design</p>
@@ -1208,16 +1267,38 @@
           id="openCookieSettings">Cookie settings</button><a href="#home" class="back-to-top">Back to top ↑</a></div>
     </div>
   </footer>
-  <aside class="cookie-notice" id="cookieNotice" aria-labelledby="cookieTitle" role="dialog" aria-modal="false">
-    <p class="mb-2"><strong id="cookieTitle">Your privacy choices</strong><br>
-      <span>Optional analytics are off unless you choose to accept them. You can change your choice at any time.</span>
-    </p>
-    <div class="d-flex flex-wrap gap-2">
-      <button class="btn btn-sm btn-outline-secondary flex-fill" type="button" id="cookieReject">Reject
-        optional</button>
-      <button class="btn btn-sm btn-brand flex-fill" type="button" id="cookieAccept">Accept optional</button>
-    </div>
-  </aside>
+  <!-- Contributor: [add team member name] — privacy choices, cookie categories and consent controls. -->
+  <div class="cookie-backdrop" id="cookieBackdrop" hidden>
+    <section class="cookie-notice" id="cookieNotice" aria-labelledby="cookieTitle" role="dialog" aria-modal="true" aria-describedby="cookieDescription" tabindex="-1">
+      <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+        <span class="cookie-brand">Gliticus Jewelery</span>
+        <span class="badge rounded-pill text-bg-light border">Your privacy matters</span>
+      </div>
+      <div class="cookie-intro mb-4">
+        <p class="eyebrow mb-2">Privacy & preferences</p>
+        <h2 class="h3 mb-2" id="cookieTitle">Your experience. Your choice.</h2>
+        <p id="cookieDescription">We use essential storage to make this demonstration website work. With your permission, we would also like to use analytics cookies to understand how visitors use the campaign page and improve the experience. You can accept, reject or customise optional cookies below. You can withdraw or change your choice at any time through Cookie settings in the footer.</p>
+      </div>
+      <div class="cookie-choice">
+        <div><strong>Strictly necessary</strong><p>Required for core website functions and to remember your privacy choice. These cannot be switched off.</p></div>
+        <span class="cookie-status">Always active</span>
+      </div>
+      <div class="cookie-choice">
+        <div><strong>Analytics cookies</strong><p>Help us understand visits and interactions, such as starting or reviewing a jewellery design. They are only enabled if you opt in.</p></div>
+        <label class="d-flex align-items-center gap-2"><input class="cookie-toggle" type="checkbox" id="analyticsConsent"><span class="visually-hidden">Allow analytics cookies</span><span class="cookie-status">Optional</span></label>
+      </div>
+      <div class="cookie-choice">
+        <div><strong>Advertising cookies</strong><p>This student demonstration does not use advertising cookies or personalised advertising.</p></div>
+        <span class="cookie-status">Off</span>
+      </div>
+      <p class="cookie-policy-note mt-3">This is a fictional academic demonstration. Your choice is stored in this browser so the notice does not appear on every visit. You can change it at any time using “Cookie settings” in the footer.</p>
+      <div class="cookie-actions mt-4">
+        <button class="btn btn-outline-secondary" type="button" id="cookieReject">Reject optional</button>
+        <button class="btn btn-brand-outline" type="button" id="cookieSave">Save my choices</button>
+        <button class="btn btn-brand" type="button" id="cookieAccept">Accept analytics</button>
+      </div>
+    </section>
+  </div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
   <div class="modal fade" id="designReviewModal" tabindex="-1" aria-labelledby="designReviewTitle" aria-hidden="true">
@@ -1248,6 +1329,7 @@
     </div>
   </div>
 
+  <!-- Contributor: [add team member name] — consent logic, GTM loading and interaction tracking. -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       // ------------------------------------------------------------
@@ -1269,37 +1351,67 @@
         firstScript.parentNode.insertBefore(gtmScript, firstScript);
       }
 
+      const cookieBackdrop = document.getElementById("cookieBackdrop");
+      const cookieNotice = document.getElementById("cookieNotice");
+      const analyticsConsent = document.getElementById("analyticsConsent");
+      let previousFocus = null;
+
+      function showConsent() {
+        previousFocus = document.activeElement;
+        cookieBackdrop.hidden = false;
+        document.body.classList.add("overflow-hidden");
+        cookieNotice.focus();
+      }
+
+      function hideConsent() {
+        cookieBackdrop.hidden = true;
+        document.body.classList.remove("overflow-hidden");
+        if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+      }
+
       function updateConsent(choice) {
-        const accepted = choice === "accepted";
+        const analyticsAllowed = choice === "accepted";
         gtag("consent", "update", {
-          analytics_storage: accepted ? "granted" : "denied",
+          analytics_storage: analyticsAllowed ? "granted" : "denied",
           ad_storage: "denied",
           ad_user_data: "denied",
-          ad_personalization: "denied"
+          ad_personalization: "denied",
+          functionality_storage: "granted",
+          security_storage: "granted"
         });
-        try { localStorage.setItem("gliticusConsent", choice); } catch (error) { }
-        if (accepted) loadGTM();
-        document.getElementById("cookieNotice").hidden = true;
+        try { localStorage.setItem("gliticusConsent", analyticsAllowed ? "accepted" : "rejected"); } catch (error) { }
+        if (analyticsAllowed) loadGTM();
+        hideConsent();
       }
 
-      function reopenConsent() {
-        document.getElementById("cookieNotice").hidden = false;
+      function saveConsentChoices() {
+        updateConsent(analyticsConsent.checked ? "accepted" : "rejected");
       }
 
-      const cookieNotice = document.getElementById("cookieNotice");
       let savedConsent = null;
       try { savedConsent = localStorage.getItem("gliticusConsent"); } catch (error) { }
-      if (savedConsent === "accepted") {
-        updateConsent("accepted");
-      } else if (savedConsent === "rejected") {
-        updateConsent("rejected");
+      if (savedConsent === "accepted" || savedConsent === "rejected") {
+        analyticsConsent.checked = savedConsent === "accepted";
+        gtag("consent", "update", {
+          analytics_storage: savedConsent === "accepted" ? "granted" : "denied",
+          ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+          functionality_storage: "granted", security_storage: "granted"
+        });
+        if (savedConsent === "accepted") loadGTM();
+        cookieBackdrop.hidden = true;
       } else {
-        cookieNotice.hidden = false;
+        showConsent();
       }
 
       document.getElementById("cookieAccept").addEventListener("click", () => updateConsent("accepted"));
       document.getElementById("cookieReject").addEventListener("click", () => updateConsent("rejected"));
-      document.getElementById("openCookieSettings").addEventListener("click", reopenConsent);
+      document.getElementById("cookieSave").addEventListener("click", saveConsentChoices);
+      document.getElementById("openCookieSettings").addEventListener("click", () => {
+        let current = null;
+        try { current = localStorage.getItem("gliticusConsent"); } catch (error) { }
+        analyticsConsent.checked = current === "accepted";
+        showConsent();
+      });
 
       // Push only non-identifying interaction data. GTM/GA4 tags are configured separately.
       function pushAnalyticsEvent(eventName, parameters = {}) {
