@@ -1168,8 +1168,9 @@
                   </div>
                   <span class="selected-count" id="selectedCount">0 / 5 charms</span>
                 </div>
-                <button class="btn btn-brand w-100 mt-3" type="button" id="reviewDesign">Review my design <span
-                    aria-hidden="true">→</span></button>
+                <button class="btn btn-brand w-100 mt-3" type="button" id="reviewDesign" onclick="window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'design_review'});">
+                  Review my design <span aria-hidden="true">→</span>
+                </button>
                 <button class="btn btn-brand-outline w-100 mt-2" type="button" id="resetDesign">Start again</button>
                 <p class="demo-note">Fictional demonstration prices only. No real orders, stock or payments are
                   processed.</p>
